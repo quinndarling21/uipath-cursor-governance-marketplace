@@ -1,0 +1,46 @@
+{
+  "_comment": "SAMPLE catalog so the duplicate-check hook is useful out of the box. Replace it with your real inventory: write <workspace>/.cursor/uipath-governance/orchestrator-assets.json from a live `uip` / UiPath MCP query (Orchestrator processes + Automation Hub ideas). Same hook logic, real data. If that workspace file exists it takes precedence over this sample.",
+  "snapshot_utc": "2026-01-01T00:00:00Z",
+  "processes": [
+    {
+      "name": "ERP.DailyExtract.Excel",
+      "folder": "Shared",
+      "description": "Pulls ERP GL transactions nightly and writes a formatted Excel workbook to the reporting share.",
+      "tags": ["erp", "excel", "extract", "report", "dump"],
+      "owner": "CoE",
+      "status": "Production"
+    },
+    {
+      "name": "Invoice.Reconciliation",
+      "folder": "Finance",
+      "description": "Matches AP invoices against purchase orders and flags exceptions for review.",
+      "tags": ["invoice", "reconcile", "ap", "finance", "po"],
+      "owner": "Finance CoE",
+      "status": "Production"
+    },
+    {
+      "name": "HR.Onboarding.Mailer",
+      "folder": "HR",
+      "description": "Sends onboarding email sequences and provisioning tasks when a new hire record appears.",
+      "tags": ["hr", "onboarding", "email", "mailer", "provisioning"],
+      "owner": "HR CoE",
+      "status": "Production"
+    }
+  ],
+  "automation_hub_ideas": [
+    {
+      "name": "Vendor onboarding intake bot",
+      "description": "Automate vendor onboarding form intake and validation before ERP entry.",
+      "tags": ["vendor", "onboarding", "intake", "erp"],
+      "owner": "Procurement",
+      "status": "Idea"
+    },
+    {
+      "name": "Bank statement reconciliation assistant",
+      "description": "Reconcile bank statements against the ledger and surface mismatches for review.",
+      "tags": ["bank", "statement", "reconcile", "ledger", "finance"],
+      "owner": "Finance",
+      "status": "In review"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "uipath-governance",
+  "displayName": "UiPath Governance",
+  "version": "0.1.0",
+  "description": "Governance guardrails for building UiPath automations with Cursor: enforcement hooks (deny + redirect onto the uip lifecycle), a duplicate-work check, shadow-automation flagging, and an always-on house rule.",
+  "license": "MIT",
+  "keywords": ["uipath", "governance", "hooks", "rpa", "coe", "cursor"],
+  "author": {
+    "name": "Your CoE / Platform Team"
+  }
+}

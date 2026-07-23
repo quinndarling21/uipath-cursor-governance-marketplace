@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "bash ${CURSOR_PLUGIN_ROOT}/scripts/uipath-guard.sh"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "python3 ${CURSOR_PLUGIN_ROOT}/scripts/check-duplicates.py ${CURSOR_PLUGIN_ROOT}"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "bash ${CURSOR_PLUGIN_ROOT}/scripts/after-file-edit.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": "bash ${CURSOR_PLUGIN_ROOT}/scripts/stop-followup.sh",
+        "loop_limit": 1
+      }
+    ]
+  }
+}

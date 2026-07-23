@@ -1,0 +1,21 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate marketplace + plugin manifests
+        run: node scripts/validate-template.mjs
+
+      - name: Run hook policy tests
+        run: bash plugins/uipath-governance/scripts/test-hooks.sh

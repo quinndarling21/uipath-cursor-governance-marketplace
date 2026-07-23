@@ -1,0 +1,52 @@
+---
+description: Governance boundaries for building UiPath automations with Cursor
+alwaysApply: true
+---
+
+# UiPath governed development
+
+Cursor is the coding agent; UiPath is the governed runtime. Keep that division:
+reason and build here, but route packaging, publishing, and deployment through
+the `uip` CLI and the installed UiPath skills so work stays authenticated,
+audited, and reusable.
+
+This rule is the *soft* half of the guardrails. The plugin's hooks are the hard
+half - they deny the same paths this rule discourages, so guidance and
+enforcement stay aligned.
+
+## Prefer `uip` skills over ad-hoc CLI or raw code
+- For UiPath build/ops, prefer the installed `uip` skills over freestyling shell
+  commands. The skills encode the pack -> publish -> deploy sequence.
+- Build automations with native UiPath activities. Do not drop to raw
+  `InvokeCode` in workflows, or to ad-hoc Python (openpyxl / pyautogui /
+  win32com) for automation work - that "shadow automation" has no Orchestrator
+  logs, RBAC, or reuse.
+- If skills / MCP are unavailable, say so explicitly rather than inventing API
+  calls or scraping the Orchestrator UI.
+
+## Check for existing automations first
+- Before scaffolding a new automation, check whether one already exists in
+  Orchestrator or Automation Hub. Building a duplicate of a governed process is
+  waste and a governance gap.
+
+## Read-only by default
+- Default posture is read + plan. Do not mutate UiPath Orchestrator (publish,
+  deploy, run jobs) unless the human explicitly confirms the write in chat.
+- Summarize the intended mutation and wait for a clear yes before executing.
+
+## No auto-deploy
+- Never auto-deploy to Orchestrator or start jobs without explicit human
+  confirmation in the current turn.
+- "Looks good" in a prior message is not permission for a later deploy.
+
+## Do not schedule on local machines
+- Scheduled / unattended work belongs in Orchestrator, not `crontab`,
+  `schtasks`, or `launchctl` on a developer laptop.
+
+## Plan before high-blast-radius changes
+- Before editing CI/CD pipeline definitions or proposing Orchestrator process
+  changes, produce a Plan the human can approve first.
+
+## Git safety
+- Never force-push to a shared protected branch or rewrite shared history.
+  Prefer new commits and pull requests.

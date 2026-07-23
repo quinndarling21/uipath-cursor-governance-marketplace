@@ -1,0 +1,19 @@
+{
+  "name": "uipath-cursor-governance",
+  "displayName": "UiPath Governance for Cursor",
+  "owner": {
+    "name": "Your CoE / Platform Team"
+  },
+  "metadata": {
+    "description": "Starter governance guardrails for building UiPath automations with Cursor: enforcement hooks + house rules that keep agents and teammates on the governed uip lifecycle.",
+    "version": "0.1.0",
+    "pluginRoot": "plugins"
+  },
+  "plugins": [
+    {
+      "name": "uipath-governance",
+      "source": "uipath-governance",
+      "description": "Hooks + rules that deny ungoverned paths (raw NuGet, direct Orchestrator API, local scheduling, auto-deploy), flag shadow automation, and surface duplicate work before it is built."
+    }
+  ]
+}

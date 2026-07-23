@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+
+# Hook runtime artifacts (written into a workspace when the plugin is installed,
+# not into this source repo — ignored here just in case someone runs the hooks
+# from the repo root during development).
+.cursor/uipath-governance/audit.log
+.cursor/uipath-governance/.pending-violation
